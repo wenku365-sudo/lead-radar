@@ -58,7 +58,7 @@ export function seed() {
   )
   const customers = generateCustomers()
   for (const c of customers) {
-    const platform = c.platform === '抖音' ? 'douyin' : 'xhs'
+    const platform = c.platform === '某音' ? 'douyin' : 'xhs'
     const createdAt = c.today
       ? new Date(Date.now() - Math.random() * 8 * 3600e3).toISOString()
       : new Date(Date.now() - (1 + Math.random() * 40) * 86400e3).toISOString()

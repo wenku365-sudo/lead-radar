@@ -6,7 +6,7 @@
  *
  * 导入格式（二选一或混用）：
  *   comments: [{ nick, text, commentId?, likes? }]          结构化
- *   lines:    ["昵称 | 评论内容", "评论内容", ...]             粘贴文本（从抖音复制的评论）
+ *   lines:    ["昵称 | 评论内容", "评论内容", ...]             粘贴文本（从某音复制的评论）
  * 附带 video: { title, author, videoId? } 描述这些评论的来源视频。
  */
 import { Router } from 'express'

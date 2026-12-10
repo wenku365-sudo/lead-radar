@@ -136,7 +136,7 @@ export default function Followup() {
                       <div>
                         <div className="fp-nick">
                           {c.nick}
-                          <span className={'tag ' + (c.platform === '抖音' ? 'tag-gray' : 'tag-red')} style={{ marginLeft: 7, fontSize: 11 }}>
+                          <span className={'tag ' + (c.platform === '某音' ? 'tag-gray' : 'tag-red')} style={{ marginLeft: 7, fontSize: 11 }}>
                             {c.platform}
                           </span>
                         </div>

@@ -219,7 +219,7 @@ export default function Customers() {
         <div>
           <div className="page-title">意向客户</div>
           <div className="page-sub">
-            共 {customers.length} 位客户 · 来自抖音 / 小红书公开评论 · AI 自动识别购买意向
+            共 {customers.length} 位客户 · 来自某音 / 某书公开评论 · AI 自动识别购买意向
           </div>
         </div>
         <button className="btn btn-ghost" onClick={() => { setInd('all'); setPlatform('all'); setLevel('all'); setQ('') }}>
@@ -308,8 +308,8 @@ export default function Customers() {
         <div className="filter-row">
           <select className="filter-select" value={platform} onChange={(e) => setPlatform(e.target.value)}>
             <option value="all">全部平台</option>
-            <option value="抖音">抖音</option>
-            <option value="小红书">小红书</option>
+            <option value="某音">某音</option>
+            <option value="某书">某书</option>
           </select>
           <select className="filter-select" value={level} onChange={(e) => setLevel(e.target.value)}>
             <option value="all">全部意向</option>
@@ -374,7 +374,7 @@ export default function Customers() {
                 </span>
               </div>
               <div className="plat-col">
-                <span className={'plat ' + (c.platform === '抖音' ? 'plat-douyin' : 'plat-xhs')}>
+                <span className={'plat ' + (c.platform === '某音' ? 'plat-douyin' : 'plat-xhs')}>
                   <span className="dot" />
                   {c.platform}
                 </span>

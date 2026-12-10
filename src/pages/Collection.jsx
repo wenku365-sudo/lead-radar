@@ -18,7 +18,7 @@ export default function Collection() {
         <div>
           <div className="page-title">采集数据</div>
           <div className="page-sub">
-            共 {tasks.length} 个采集任务 · 累计匹配 {totalVideos.toLocaleString()} 条视频 · 持续监控抖音 / 小红书公开内容
+            共 {tasks.length} 个采集任务 · 累计匹配 {totalVideos.toLocaleString()} 条视频 · 持续监控某音 / 某书公开内容
           </div>
         </div>
         <button className="btn btn-primary" onClick={() => go('task')}>+ 新建 AI 任务</button>

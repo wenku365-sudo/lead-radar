@@ -1,7 +1,7 @@
 import { INDUSTRY_MAP } from '../src/data/mock.js'
 
-export const PLATFORM_LABEL = { douyin: '抖音', xhs: '小红书' }
-export const LABEL_PLATFORM = { 抖音: 'douyin', 小红书: 'xhs' }
+export const PLATFORM_LABEL = { douyin: '某音', xhs: '某书' }
+export const LABEL_PLATFORM = { 某音: 'douyin', 某书: 'xhs' }
 
 // 共享同一份可变注册表：运行时合成的行业也能被历史任务/线索解析到
 export const IND_BY_KEY = INDUSTRY_MAP

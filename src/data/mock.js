@@ -1158,7 +1158,7 @@ function generateCustomersFrom(inds, startId = 1) {
     for (let i = 0; i < ind.count; i++) {
       const comment = ind.comments[i % ind.comments.length]
       const score = Math.min(97, 50 + (comment.split(/[？?！!，,、]/).length * 7) + Math.floor(rand() * 26))
-      const platform = rand() < 0.55 ? '抖音' : '小红书'
+      const platform = rand() < 0.55 ? '某音' : '某书'
       const nick = NICKNAMES[(i * 7 + ind.count) % NICKNAMES.length] + (rand() < 0.3 ? '_' + (i % 97 + 10) : '')
       const video = ind.videos[i % ind.videos.length]
       const level = score >= 80 ? 'high' : score >= 60 ? 'mid' : 'low'
@@ -1211,7 +1211,7 @@ export function makeLiveCustomer(opts = {}) {
   else score = 58 + Math.floor(Math.random() * 40)
 
   const level = score >= 80 ? 'high' : score >= 60 ? 'mid' : 'low'
-  const platform = opts.platform || (Math.random() < 0.55 ? '抖音' : '小红书')
+  const platform = opts.platform || (Math.random() < 0.55 ? '某音' : '某书')
   const video = ind.videos[Math.floor(Math.random() * ind.videos.length)]
   const nick =
     NICKNAMES[Math.floor(Math.random() * NICKNAMES.length)] +
@@ -1251,42 +1251,42 @@ const countOf = (k) => (INDUSTRY_MAP[k] ? INDUSTRY_MAP[k].count : 50)
 export const DEFAULT_TASKS = [
   {
     id: 't1', title: '帮我找需要买家具的客户', industry: '家具行业',
-    emoji: '🛋️', desc: '抖音 + 小红书公开视频 · 识别比价、到店、定制类购买信号',
+    emoji: '🛋️', desc: '某音 + 某书公开视频 · 识别比价、到店、定制类购买信号',
     videos: 286, customers: countOf('furniture'), lastRun: '今天 09:42', status: 'done'
   },
   {
     id: 't2', title: '帮我找想学少儿编程的家长', industry: '少儿编程',
-    emoji: '🧑‍💻', desc: '抖音 + 小红书公开视频 · 识别试听、报名、学费咨询信号',
+    emoji: '🧑‍💻', desc: '某音 + 某书公开视频 · 识别试听、报名、学费咨询信号',
     videos: 173, customers: countOf('coding'), lastRun: '今天 10:15', status: 'done'
   },
   {
     id: 't3', title: '帮我找近期想减脂的上班族', industry: '私教减脂',
-    emoji: '🏋️', desc: '抖音 + 小红书公开视频 · 识别私教咨询、体验课预约信号',
+    emoji: '🏋️', desc: '某音 + 某书公开视频 · 识别私教咨询、体验课预约信号',
     videos: 214, customers: countOf('fitness'), lastRun: '昨天 21:08', status: 'done'
   },
   {
     id: 't4', title: '帮我找准备装修的客户', industry: '装修',
-    emoji: '🏠', desc: '抖音 + 小红书公开视频 · 识别量房、报价、公司对比信号',
+    emoji: '🏠', desc: '某音 + 某书公开视频 · 识别量房、报价、公司对比信号',
     videos: 352, customers: countOf('decoration'), lastRun: '今天 08:30', status: 'done'
   },
   {
     id: 't5', title: '帮我找有医美项目需求的人', industry: '医美',
-    emoji: '💉', desc: '抖音 + 小红书公开视频 · 识别面诊预约、价格咨询信号',
+    emoji: '💉', desc: '某音 + 某书公开视频 · 识别面诊预约、价格咨询信号',
     videos: 428, customers: countOf('beauty'), lastRun: '今天 11:02', status: 'running'
   },
   {
     id: 't6', title: '帮我找想买二手房的家庭', industry: '二手房',
-    emoji: '🏘️', desc: '抖音 + 小红书公开视频 · 识别看房预约、贷款咨询信号',
+    emoji: '🏘️', desc: '某音 + 某书公开视频 · 识别看房预约、贷款咨询信号',
     videos: 536, customers: countOf('house'), lastRun: '今天 09:15', status: 'done'
   },
   {
     id: 't7', title: '帮我找想买二手车的人', industry: '二手车',
-    emoji: '🚗', desc: '抖音 + 小红书公开视频 · 识别置换、分期、验车需求信号',
+    emoji: '🚗', desc: '某音 + 某书公开视频 · 识别置换、分期、验车需求信号',
     videos: 297, customers: countOf('car'), lastRun: '昨天 19:44', status: 'done'
   },
   {
     id: 't8', title: '帮我找需要去云南大理旅游的客户', industry: '旅游',
-    emoji: '✈️', desc: '抖音 + 小红书公开视频 · 识别跟团、包车、行程报价信号',
+    emoji: '✈️', desc: '某音 + 某书公开视频 · 识别跟团、包车、行程报价信号',
     videos: 246, customers: countOf('travel'), lastRun: '今天 10:38', status: 'running'
   }
 ]
@@ -1326,7 +1326,7 @@ export function understandTask(input) {
     return {
       input,
       target: `${dyn.name}相关需求`,
-      industries: ['抖音', '小红书'],
+      industries: ['某音', '某书'],
       focus: dyn.keywords.slice(0, 7),
       searchKeywords: [...new Set([dyn.searchWord, ...(dyn.searches || [])])].slice(0, 3),
       matchWords: dyn.keywords,
@@ -1345,7 +1345,7 @@ export function understandTask(input) {
   return {
     input,
     target: tpl.target,
-    industries: ['抖音', '小红书'],
+    industries: ['某音', '某书'],
     focus: tpl.focus,
     // 搜索关键词：用于在平台上搜索对标视频
     searchKeywords: [

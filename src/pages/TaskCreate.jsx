@@ -166,7 +166,7 @@ export default function TaskCreate() {
           <span style={{ width: 8, height: 8, borderRadius: 99, background: dataSource.mode === 'http' ? '#22c55e' : '#e8a23a', display: 'inline-block' }} />
           数据源：{dataSource.adapter}
           {dataSource.mode === 'mock' && (
-            <span style={{ color: '#9aa0b5' }}>（配置 LR_DOUYIN_API_BASE 可接入真实抖音数据通道）</span>
+            <span style={{ color: '#9aa0b5' }}>（配置 LR_DOUYIN_API_BASE 可接入真实某音数据通道）</span>
           )}
         </div>
       )}

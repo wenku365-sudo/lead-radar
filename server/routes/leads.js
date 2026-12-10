@@ -8,7 +8,7 @@ const router = Router()
 
 /**
  * 线索列表：支持 industry / platform / level / follow / q 筛选与分页。
- * 平台参数兼容 douyin|xhs 与 抖音|小红书 两种写法。
+ * 平台参数兼容 douyin|xhs 与 某音|某书 两种写法。
  */
 router.get('/', (req, res) => {
   const { industry, platform, level, follow, q, limit, offset } = req.query

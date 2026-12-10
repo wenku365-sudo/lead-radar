@@ -1,7 +1,7 @@
 /**
  * 适配器注册表：worker 按 LR_COLLECTOR 解析当前数据源。
  *
- *   LR_COLLECTOR=browser  浏览器自动化（Playwright 驱动，目标为本地仿真抖音页面 /sim）
+ *   LR_COLLECTOR=browser  浏览器自动化（Playwright 驱动，目标为本地仿真某音页面 /sim）
  *   LR_COLLECTOR=http     真实 HTTP 数据通道（需配置 LR_DOUYIN_API_BASE）
  *   LR_COLLECTOR=mock     演示模拟数据
  *   LR_COLLECTOR=auto（默认）配置了 LR_DOUYIN_API_BASE 用 http，否则 mock
@@ -27,7 +27,7 @@ export function dataSourceInfo() {
     return {
       mode: 'browser',
       name: 'browser',
-      adapter: '浏览器自动化采集（本地仿真抖音页面）',
+      adapter: '浏览器自动化采集（本地仿真某音页面）',
       baseUrl: info.sourceUrl,
       headless: info.headless
     }
@@ -36,7 +36,7 @@ export function dataSourceInfo() {
     return {
       mode: 'http',
       name: 'douyin-http',
-      adapter: '抖音数据通道（真实 HTTP）',
+      adapter: '某音数据通道（真实 HTTP）',
       baseUrl: (process.env.LR_DOUYIN_API_BASE || '').replace(/\/\/.*/, '//***/') // 脱敏
     }
   }

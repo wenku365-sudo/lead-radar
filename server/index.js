@@ -52,7 +52,7 @@ app.use('/api/tasks', requireAuth, taskRoutes)
 app.use('/api/leads', requireAuth, leadRoutes)
 app.use('/api/stats', requireAuth, statsRoutes)
 app.use('/api', requireAuth, dataRoutes)
-app.use('/', simRoutes) // 仿真抖音页面 /sim + /sim/data（浏览器自动化采集的演示目标页）
+app.use('/', simRoutes) // 仿真某音页面 /sim + /sim/data（浏览器自动化采集的演示目标页）
 
 // 静态托管前端构建产物（npm run build 后生效），SPA 回退
 const distDir = path.resolve(__dirname, '../dist')

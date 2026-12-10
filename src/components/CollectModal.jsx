@@ -237,7 +237,7 @@ export default function CollectModal({ task, onClose, onViewCustomers }) {
                     <div className="dl-avatar">{video.author[0]}</div>
                     <div>
                       <div className="an">@{video.author}</div>
-                      <div className="am">粉丝 36.8万 · 抖音</div>
+                      <div className="am">粉丝 36.8万 · 某音</div>
                     </div>
                   </div>
                   <div className="dl-nums">

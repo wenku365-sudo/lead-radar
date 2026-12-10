@@ -1,7 +1,7 @@
 /**
  * 本地模拟上游数据服务商 API（开发调试用）。
  *
- * 用途：验证 douyin-http 适配器的真实 HTTP 链路（不碰抖音，纯本地假数据）。
+ * 用途：验证 douyin-http 适配器的真实 HTTP 链路（不碰某音，纯本地假数据）。
  * 启动：node server/dev/upstream-mock.js  （默认端口 5199）
  * 接入：LR_DOUYIN_API_BASE=http://127.0.0.1:5199 node server/index.js
  *
