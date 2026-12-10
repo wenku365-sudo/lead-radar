@@ -75,7 +75,7 @@ export default function CollectModal({ task, onClose, onViewCustomers }) {
   const doneCount = comments.filter((_, i) => cmtState(i) === 'done').length
   const customerCount = comments.filter((c, i) => cmtState(i) === 'done' && c.high).length
 
-  // 本轮采集总意向客户数：与行业模拟样本量一致（50-100 条），弹窗里只逐条演示其中 6 条
+  // 本轮挖掘总意向客户数：与行业模拟样本量一致（50-100 条），弹窗里只逐条演示其中 6 条
   const totalCustomers = Math.min(100, task.customers || ind.count || 50)
   const highTotal = Math.max(3, Math.round(totalCustomers * 0.26))
 
@@ -83,9 +83,9 @@ export default function CollectModal({ task, onClose, onViewCustomers }) {
   const videoStat = Math.min(128, Math.round(Math.min(1, elapsed / T_STAGE2) * 128))
   const cmtStat = stage < 2 ? 0 : Math.min(428, Math.round(Math.min(1, (elapsed - T_STAGE2) / (T_STAGE4 - T_STAGE2)) * 428))
 
-  const stageNames = ['搜索相关视频', '打开视频详情', '逐条采集评论', '采集完成']
+  const stageNames = ['搜索相关视频', '打开视频详情', '逐条挖掘评论', '挖掘完成']
   const stageLabel =
-    stage === 1 ? '正在搜索相关视频…' : stage === 2 ? '正在打开视频详情…' : stage === 3 ? '正在逐条采集评论…' : '采集完成 ✅'
+    stage === 1 ? '正在搜索相关视频…' : stage === 2 ? '正在打开视频详情…' : stage === 3 ? '正在逐条挖掘评论…' : '挖掘完成 ✅'
 
   return (
     <div className="modal-mask" onClick={(e) => e.target === e.currentTarget && stage === 4 && onClose()}>
@@ -109,7 +109,7 @@ export default function CollectModal({ task, onClose, onViewCustomers }) {
             </div>
             <div className="cm-stat hot">
               <div className="n">{customerCount}</div>
-              <div className="l">{stage === 4 ? '已采集客户' : '采集客户'}</div>
+              <div className="l">{stage === 4 ? '已挖掘客户' : '挖掘客户'}</div>
             </div>
           </div>
           <button className="cm-close" title="手动关闭" onClick={onClose}>✕</button>
@@ -204,9 +204,9 @@ export default function CollectModal({ task, onClose, onViewCustomers }) {
                 <div className="done-banner">
                   <div className="db-ico">✓</div>
                   <div style={{ flex: 1 }}>
-                    <div className="dbt">采集完成</div>
+                    <div className="dbt">挖掘完成</div>
                     <div className="dbd">
-                      本轮共找到 {videoStat} 条视频，翻阅 {cmtStat} 条评论，采集到 {totalCustomers} 位意向客户，已全部加入线索池
+                      本轮共找到 {videoStat} 条视频，翻阅 {cmtStat} 条评论，挖掘到 {totalCustomers} 位意向客户，已全部加入线索池
                     </div>
                   </div>
                   <span className="tag tag-red" style={{ fontSize: 13, padding: '5px 12px', flex: 'none' }}>
@@ -273,7 +273,7 @@ export default function CollectModal({ task, onClose, onViewCustomers }) {
                       </span>
                     ) : (
                       <span style={{ color: '#22c55e', fontSize: 12.5 }}>
-                        已采集 {doneCount}/{CMT_COUNT} 条
+                        已挖掘 {doneCount}/{CMT_COUNT} 条
                       </span>
                     )}
                   </div>
@@ -324,10 +324,10 @@ export default function CollectModal({ task, onClose, onViewCustomers }) {
                                   {st === 'doing' && (
                                     <>
                                       <div className="spinner" style={{ width: 11, height: 11, borderWidth: 1.5 }} />
-                                      采集中
+                                      挖掘中
                                     </>
                                   )}
-                                  {st === 'done' && <>✓ 已采集</>}
+                                  {st === 'done' && <>✓ 已挖掘</>}
                                 </span>
                               </div>
                             </div>
@@ -348,10 +348,10 @@ export default function CollectModal({ task, onClose, onViewCustomers }) {
           )}
         </div>
 
-        {/* 底部：采集中提示 / 完成后跳转意向客户 */}
+        {/* 底部：挖掘中提示 / 完成后跳转意向客户 */}
         {stage < 4 ? (
           <div style={{ padding: '0 24px 20px', textAlign: 'center', color: '#767d99', fontSize: 12.5 }}>
-            采集进行中，请勿关闭窗口 · 采集完成后可手动关闭（预计还需 {Math.max(1, Math.ceil((T_STAGE4 - elapsed) / 1000))} 秒）
+            挖掘进行中，请勿关闭窗口 · 挖掘完成后可手动关闭（预计还需 {Math.max(1, Math.ceil((T_STAGE4 - elapsed) / 1000))} 秒）
           </div>
         ) : (
           <div className="cm-done-actions">

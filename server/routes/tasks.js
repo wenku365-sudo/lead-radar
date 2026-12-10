@@ -23,7 +23,7 @@ router.post('/parse', (req, res) => {
   res.json({ parsed })
 })
 
-/** 创建任务（可携带已解析结果）—— 对应「开始采集这项任务」 */
+/** 创建任务（可携带已解析结果）—— 对应「开始挖掘这项任务」 */
 router.post('/', (req, res) => {
   const input = (req.body?.input || '').trim()
   if (!input) return res.status(400).json({ error: '请输入任务描述' })
@@ -69,7 +69,7 @@ function normalizeWords(list) {
   return [...new Set(list.map((w) => String(w).trim()).filter(Boolean))].slice(0, 30)
 }
 
-/** 手动触发一轮采集（对应「立即采集」） */
+/** 手动触发一轮挖掘（对应「立即挖掘」） */
 router.post('/:id/run', async (req, res) => {
   const row = db.prepare('SELECT * FROM tasks WHERE id = ? AND user_id = ?').get(req.params.id, req.user.id)
   if (!row) return res.status(404).json({ error: '任务不存在' })

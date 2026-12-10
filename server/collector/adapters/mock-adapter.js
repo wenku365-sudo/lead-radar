@@ -1,5 +1,5 @@
 /**
- * 平台适配器（Mock）：模拟"搜索对标视频 → 拉取评论"的真实采集节奏。
+ * 平台适配器（Mock）：模拟"搜索对标视频 → 拉取评论"的真实挖掘节奏。
  *
  * 接口契约（真实适配器同样实现这两个方法，其余代码零改动）：
  *   searchVideos({ keywords, count })  → [{ platform, platformVideoId, title, author, likes, comments }]

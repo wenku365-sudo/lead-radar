@@ -14,14 +14,14 @@ const AppContext = createContext(null)
 export const useApp = () => useContext(AppContext)
 export { AppContext }
 
-// 实时采集时客户池上限（超出后淘汰最旧数据，保证长时间演示不卡）
+// 实时挖掘时客户池上限（超出后淘汰最旧数据，保证长时间演示不卡）
 const MAX_CUSTOMERS = 800
 
 const PAGES = [
   { key: 'home', label: '首页' },
   { key: 'task', label: 'AI 交代任务' },
   { key: 'workbench', label: '工作台' },
-  { key: 'collection', label: '采集数据' },
+  { key: 'collection', label: '挖掘数据' },
   { key: 'customers', label: '意向客户' },
   { key: 'followup', label: '跟进工作台' }
 ]
@@ -32,7 +32,7 @@ export default function App() {
   const [customers, setCustomers] = useState(generateCustomers)
   const [tasks, setTasks] = useState(DEFAULT_TASKS)
   const [collectTask, setCollectTask] = useState(null)
-  // 意向客户页待应用的行业筛选（采集完成后跳转时带上，页面消费后清空）
+  // 意向客户页待应用的行业筛选（挖掘完成后跳转时带上，页面消费后清空）
   const [customerFocus, setCustomerFocus] = useState(null)
   // 演讲模式演示驱动：{ text, nonce }，AI 交代任务页监听后自动输入并生成
   const [demoTask, setDemoTask] = useState(null)
@@ -65,15 +65,15 @@ export default function App() {
       setPresentOn,
       openCollect: (task) => {
         setCollectTask(task)
-        // 在线模式：触发一轮后端采集，worker 与弹窗动画独立运行
+        // 在线模式：触发一轮后端挖掘，worker 与弹窗动画独立运行
         if (mode === 'api' && task?.dbId) {
           api(`/api/tasks/${task.dbId}/run`, { method: 'POST' }).catch((e) =>
-            console.warn('触发采集失败:', e.message)
+            console.warn('触发挖掘失败:', e.message)
           )
         }
       },
       closeCollect: () => setCollectTask(null),
-      // 采集完成后跳转：打开意向客户页并自动筛选到本次任务所属行业
+      // 挖掘完成后跳转：打开意向客户页并自动筛选到本次任务所属行业
       customerFocus,
       clearCustomerFocus: () => setCustomerFocus(null),
       focusCustomers: (industryKey) => {
@@ -102,7 +102,7 @@ export default function App() {
             return first.length ? [...first, ...prev] : prev
           })
         } else {
-          // 在线模式：真实采集可能刚刚落库，立即拉一次，稍后再补拉一次
+          // 在线模式：真实挖掘可能刚刚落库，立即拉一次，稍后再补拉一次
           const pull = () =>
             api(`/api/leads?industry=${encodeURIComponent(industryKey)}&limit=500`)
               .then((r) => merge(r.leads || []))
@@ -123,7 +123,7 @@ export default function App() {
               .then((r) => r.replies)
               .catch(() => rulesReplies(c))
           : Promise.resolve(rulesReplies(c)),
-      // 新建任务（由 AI 交代任务页调用）；返回可用于采集动画的任务对象
+      // 新建任务（由 AI 交代任务页调用）；返回可用于挖掘动画的任务对象
       addTask: async (task) => {
         if (mode === 'api') {
           try {
@@ -185,7 +185,7 @@ export default function App() {
         }
         setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, note } : c)))
       },
-      // 实时采集中插入新客户（插入到列表最前），超上限时淘汰最旧数据
+      // 实时挖掘中插入新客户（插入到列表最前），超上限时淘汰最旧数据
       addCustomer: (c) => {
         setCustomers((prev) => {
           const next = [c, ...prev]

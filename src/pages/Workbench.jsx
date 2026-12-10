@@ -90,7 +90,7 @@ export default function Workbench() {
         <div className="wb-col">
           <div className="card panel-card">
             <div className="panel-title">
-              我的采集任务
+              我的挖掘任务
               <span className="more" onClick={() => go('collection')}>全部任务 →</span>
             </div>
             {tasks.slice(0, 5).map((t) => (
@@ -108,7 +108,7 @@ export default function Workbench() {
                   <span className="tag tag-gray">已完成</span>
                 )}
                 <button className="btn btn-primary btn-sm" onClick={() => openCollect(t)}>
-                  立即采集
+                  立即挖掘
                 </button>
               </div>
             ))}
@@ -191,7 +191,7 @@ export default function Workbench() {
             <div className="panel-title">💡 演示提示</div>
             <div style={{ fontSize: 13.5, color: '#3a3f4f', lineHeight: 1.8 }}>
               <p>· 前往 <b>AI 交代任务</b> 页，一句话创建获客任务</p>
-              <p>· 前往 <b>采集数据</b> 页，点击「立即采集」查看四阶段采集动画</p>
+              <p>· 前往 <b>挖掘数据</b> 页，点击「立即挖掘」查看四阶段挖掘动画</p>
               <p>· 前往 <b>意向客户</b> 页，按行业 / 平台 / 意向筛选客户</p>
               <p>· 点击任意客户，打开右侧详情抽屉进行跟进</p>
             </div>

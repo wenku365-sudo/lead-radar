@@ -1120,7 +1120,7 @@ function scoreOf(text) {
   return Math.min(98, base + Math.floor(Math.random() * 6))
 }
 
-/** 每个行业首次载入的条数：其余样本进入意向客户页后逐条插入（复用采集动效） */
+/** 每个行业首次载入的条数：其余样本进入意向客户页后逐条插入（复用挖掘动效） */
 export const INITIAL_PER_INDUSTRY = 20
 
 // 行业完整样本缓存：每个行业 50-100 条，ID 形如 `${key}-序号`，跨次调用稳定（幂等去重）
@@ -1186,7 +1186,7 @@ function generateCustomersFrom(inds, startId = 1) {
   return customers
 }
 
-/** 实时采集：生成一位新客户（用于「意向客户」页持续流入动效） */
+/** 实时挖掘：生成一位新客户（用于「意向客户」页持续流入动效） */
 export function makeLiveCustomer(opts = {}) {
   const ind =
     INDUSTRIES.find((i) => i.key === opts.industryKey) ||
@@ -1244,7 +1244,7 @@ export function makeLiveCustomer(opts = {}) {
 
 export const levelName = { high: '高意向', mid: '中意向', low: '待确认' }
 
-// ---------- 默认采集任务 ----------
+// ---------- 默认挖掘任务 ----------
 // 任务卡片上的意向客户数与行业样本量保持一致（每个行业 50-100 条）
 const countOf = (k) => (INDUSTRY_MAP[k] ? INDUSTRY_MAP[k].count : 50)
 

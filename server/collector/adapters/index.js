@@ -27,7 +27,7 @@ export function dataSourceInfo() {
     return {
       mode: 'browser',
       name: 'browser',
-      adapter: '浏览器自动化采集（本地仿真某音页面）',
+      adapter: '浏览器自动化挖掘（本地仿真某音页面）',
       baseUrl: info.sourceUrl,
       headless: info.headless
     }
@@ -44,6 +44,6 @@ export function dataSourceInfo() {
     mode: 'mock',
     name: 'mock',
     adapter: '演示模拟数据',
-    hint: 'LR_COLLECTOR=browser 启用浏览器自动化采集；配置 LR_DOUYIN_API_BASE 接入真实数据通道'
+    hint: 'LR_COLLECTOR=browser 启用浏览器自动化挖掘；配置 LR_DOUYIN_API_BASE 接入真实数据通道'
   }
 }

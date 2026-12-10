@@ -1,7 +1,7 @@
 /**
  * 数据接入路由：
  *   GET  /api/data-source   当前数据源状态（mock / 真实 HTTP 通道）
- *   POST /api/leads/import  批量导入真实评论，走与自动采集完全一致的管线
+ *   POST /api/leads/import  批量导入真实评论，走与自动挖掘完全一致的管线
  *                           （匹配词过滤 → 打分 → 去重落库 → WebSocket 推送）
  *
  * 导入格式（二选一或混用）：

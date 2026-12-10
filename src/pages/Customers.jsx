@@ -45,7 +45,7 @@ export default function Customers() {
   const [selected, setSelected] = useState(null)
   const [indOpen, setIndOpen] = useState(false) // 行业筛选：默认收起只显示一行
 
-  // ===== 实时采集动效状态 =====
+  // ===== 实时挖掘动效状态 =====
   const [live, setLive] = useState(true)
   const [speed, setSpeed] = useState(2800)
   const [freshIds, setFreshIds] = useState([])   // 高亮中的新数据（约 6 秒后淡出）
@@ -85,10 +85,10 @@ export default function Customers() {
 
   // ===== 行业样本渐进载入 =====
   // 每次先展示 15 条，其余已有客户及尚未载入的行业样本逐条插入，
-  // 由下方定时器逐条插入列表，复用「新线索滑入 + NEW 徽标 + 右下角提示」的采集动效
+  // 由下方定时器逐条插入列表，复用「新线索滑入 + NEW 徽标 + 右下角提示」的挖掘动效
   const stageQueue = useRef([])
 
-  // 采集完成跳转过来时，自动应用本次任务的行业筛选（消费一次后清空）
+  // 挖掘完成跳转过来时，自动应用本次任务的行业筛选（消费一次后清空）
   useEffect(() => {
     if (!customerFocus) return
     setInd(customerFocus)
@@ -227,18 +227,18 @@ export default function Customers() {
         </button>
       </div>
 
-      {/* ===== 实时采集状态条 ===== */}
+      {/* ===== 实时挖掘状态条 ===== */}
       <div className={'live-bar' + (live ? ' on' : '')}>
         <div className="live-left">
           <span className={'live-dot' + (live ? ' on' : '')} />
           <div>
             <div className="live-title">
-              {live ? '实时采集中' : '采集已暂停'}
+              {live ? '实时挖掘中' : '挖掘已暂停'}
               <span className="live-sub">
                 {live
                   ? (ind === 'all' ? '全部行业' : indTabs.find((i) => i.key === ind)?.name + ' · ') +
                     (platform === 'all' ? '双平台' : platform)
-                  : '点击「继续采集」恢复数据流'}
+                  : '点击「继续挖掘」恢复数据流'}
               </span>
             </div>
           </div>
@@ -258,7 +258,7 @@ export default function Customers() {
           </div>
           <div className="live-stat">
             <div className="n" style={{ color: '#ea7317' }}><Bump value={sessionNew} /></div>
-            <div className="l">本次采集到</div>
+            <div className="l">本次挖掘到</div>
           </div>
         </div>
         <div className="live-ctrl">
@@ -274,10 +274,10 @@ export default function Customers() {
             ))}
           {mode !== 'api' && (
             <button className="btn btn-sm" style={{ background: live ? '#fff' : 'var(--purple)', color: live ? 'var(--ink-2)' : '#fff', border: '1px solid var(--line)' }} onClick={() => setLive(!live)}>
-              {live ? '⏸ 暂停' : '▶ 继续采集'}
+              {live ? '⏸ 暂停' : '▶ 继续挖掘'}
             </button>
           )}
-          {mode === 'api' && <span className="live-ws">⚡ 后端采集服务运行中 · 数据实时推送</span>}
+          {mode === 'api' && <span className="live-ws">⚡ 后端挖掘服务运行中 · 数据实时推送</span>}
         </div>
       </div>
       <div className="live-scan-wrap">
@@ -352,7 +352,7 @@ export default function Customers() {
             <div className="ed">
               {ind === 'all'
                 ? '试试更换行业、平台或搜索关键词，或点击右上角「重置筛选」'
-                : '后台采集可能仍在进行，命中匹配词的评论会自动推送到这里；也可以「重置筛选」查看全部客户'}
+                : '后台挖掘可能仍在进行，命中匹配词的评论会自动推送到这里；也可以「重置筛选」查看全部客户'}
             </div>
           </div>
         ) : (
@@ -522,7 +522,7 @@ export default function Customers() {
         <div className="live-toast" key={toast.id}>
           <div className="lt-ico">🎯</div>
           <div>
-            <div className="lt-t">采集到 1 位新客户</div>
+            <div className="lt-t">挖掘到 1 位新客户</div>
             <div className="lt-d">
               {toast.nick} · {toast.industry} · {toast.platform} · 意向 {toast.score}
             </div>

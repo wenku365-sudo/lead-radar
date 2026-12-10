@@ -1,5 +1,5 @@
 /**
- * 采集 Worker：定时扫描运行中的任务 → 适配器按搜索关键词搜对标视频 → 拉取评论
+ * 挖掘 Worker：定时扫描运行中的任务 → 适配器按搜索关键词搜对标视频 → 拉取评论
  * → 匹配词过滤 → 意向打分 → 去重落库 → WebSocket 推送。
  *
  * 管线（适配器无关，mock / 真实 HTTP 通道同一套代码）：
@@ -63,7 +63,7 @@ async function insertLead(task, c, hub) {
   return false
 }
 
-/** 对单个任务跑一轮采集，返回 { videos, scanned, matched, added } */
+/** 对单个任务跑一轮挖掘，返回 { videos, scanned, matched, added } */
 export async function runTaskOnce(task, hub) {
   const adapter = resolveAdapter()
   const searchKeywords = safeJSON(task.search_keywords, [])
@@ -133,7 +133,7 @@ export function startWorker(hub) {
         try {
           await runTaskOnce(t, hub)
         } catch (e) {
-          console.error(`[worker] 任务 ${t.id} 采集失败:`, e.message)
+          console.error(`[worker] 任务 ${t.id} 挖掘失败:`, e.message)
         }
       }
     } finally {

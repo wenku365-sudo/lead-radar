@@ -262,7 +262,7 @@ export default function TaskCreate() {
                   style={{ width: '100%', marginTop: 14 }}
                   onClick={startCollect}
                 >
-                  🚀 开始采集这项任务
+                  🚀 开始挖掘这项任务
                 </button>
               </div>
             </div>
@@ -286,7 +286,7 @@ export default function TaskCreate() {
       <p style={{ textAlign: 'center', color: '#9aa0b5', fontSize: 12.5, marginTop: 18 }}>
         {mode === 'api' ? '按搜索关键词搜对标视频 · 评论命中匹配词自动推送为线索 · ' : '演示环境 · 所有数据为前端 mock 数据，不连接真实平台 · '}
         <span style={{ color: '#7c3aed', cursor: 'pointer', fontWeight: 700 }} onClick={() => go('collection')}>
-          前往采集数据页 →
+          前往挖掘数据页 →
         </span>
       </p>
     </div>

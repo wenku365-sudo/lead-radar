@@ -1,7 +1,7 @@
 /**
  * 仿真某音页面：搜索 + 视频详情 + 评论区。
  *
- * 用途：为「浏览器自动化采集适配器」提供演示目标页 —— 真实浏览器在本地页面上
+ * 用途：为「浏览器自动化挖掘适配器」提供演示目标页 —— 真实浏览器在本地页面上
  * 完成 搜索关键词 → 浏览视频 → 提取评论 的完整自动化流程，不触碰真实某音。
  *
  * 挂载：GET /sim       页面（SPA，hash 路由）
@@ -52,7 +52,7 @@ export function buildSimData() {
   for (const ind of INDUSTRIES) {
     // 「含匹配词」的评论池：这类评论命中任务的匹配词才算意向线索。
     // 每条视频固定从中产出 19-29 条意向评论（3 条视频 + 时间桶新评论 ≈ 60-96 条），
-    // 保证每个任务每轮采集到的线索量稳定落在 50-100 区间
+    // 保证每个任务每轮挖掘到的线索量稳定落在 50-100 区间
     const tpl = TASK_TEMPLATES.find((t) => t.ind === ind.key)
     const words = [...new Set([...ind.keywords, ...(tpl ? tpl.focus : [])])]
     const kwPool = ind.comments.filter((c) => words.some((w) => c.includes(w)))
